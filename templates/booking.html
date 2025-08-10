@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Booking — {{lead.name}}</title>
+  <style>body{font-family:Arial;padding:20px;}</style>
+</head>
+<body>
+  <h2>Book a 15-min call — {{lead.name}}</h2>
+  <p>We prefilled your details for convenience.</p>
+  <ul>
+    <li><strong>Name:</strong> {{lead.name}}</li>
+    <li><strong>Email:</strong> {{lead.email}}</li>
+    <li><strong>Phone:</strong> {{lead.phone}}</li>
+  </ul>
+  <p>
+    <!-- Mocked Calendly link -->
+    <a href="{{calendly_url}}" target="_blank">Open booking (mock Calendly)</a>
+  </p>
+  <p>In production, this would redirect to Calendly with prefilled invitee info.</p>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Flask>=2.0
+SQLAlchemy>=1.4
+pandas
+python-dotenv
+requests
+openai
+celery>=5.2
+redis

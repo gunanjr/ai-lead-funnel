@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AI Re-Engage — Admin</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>AI Re-Engage — Admin</h1>
+
+    <section class="upload">
+      <h3>Upload leads CSV</h3>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".csv">
+        <button type="submit">Upload</button>
+      </form>
+      <p>Sample CSV columns: name,email,phone,notes</p>
+    </section>
+
+    <section style="margin-bottom:18px">
+      <button id="enqueue">Enqueue follow-ups (background)</button>
+      <a href="/dashboard" style="margin-left:12px">Open Dashboard</a>
+      <a href="/export" style="margin-left:12px">Export CSV</a>
+    </section>
+
+    <section class="leads">
+      <h3>Leads</h3>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Segment</th><th>Status</th><th>Opens</th><th>Clicks</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for lead in leads %}
+          <tr>
+            <td>{{lead.id}}</td>
+            <td>{{lead.name}}</td>
+            <td>{{lead.email}}</td>
+            <td>{{lead.phone}}</td>
+            <td>{{lead.segment or '-'}}</td>
+            <td>{{lead.status}}</td>
+            <td>{{lead.total_opens}}</td>
+            <td>{{lead.total_clicks}}</td>
+            <td>
+              <button class="gen" data-id="{{lead.id}}">Generate</button>
+              <button class="send" data-id="{{lead.id}}">Send</button>
+              <a href="/booking/{{lead.id}}" target="_blank"><button>Booking</button></a>
+              <button class="history" data-id="{{lead.id}}">History</button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="preview">
+      <h3>Message Preview</h3>
+      <pre id="preview">Select a lead and click Generate</pre>
+      <p id="booking"></p>
+    </section>
+
+    <section id="historyModal" style="display:none;padding:12px;border-top:1px solid #eee;margin-top:12px;">
+      <h3>Message History</h3>
+      <div id="historyContent"></div>
+    </section>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>
